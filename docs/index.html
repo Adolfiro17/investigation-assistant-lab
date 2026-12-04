@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Security Investigation Assistant Lab</title>
+<meta name="description" content="A flagship AI security lab: an investigation assistant on synthetic logs with an agent loop, permissioned RAG and an MCP tool gateway. Ten attacks, each proven and fixed. Runs offline with no API key.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home">investigation<b>-lab</b></a>
+  <nav aria-label="Primary">
+    <a href="#modules">Modules</a><a href="#arch">Architecture</a><a href="#ladder">Ladder</a>
+    <a href="#maestro">MAESTRO</a><a href="#run">Run it</a>
+  </nav>
+</div></header>
+<main id="main"><div class="wrap">
+<section class="hero" id="home" style="border-top:0">
+  <div class="eyebrow">// BUILD IT. ATTACK IT. PROVE THE FIX.</div>
+  <h1>An AI security investigation assistant you can attack.</h1>
+  <p class="lead">A read-only assistant investigates suspicious activity in synthetic logs. It has an agent loop, retrieval with permissions and an MCP-style tool gateway. Ten attacks try to mislead it. Each one is shown to work with its control off and to fail with it on, while the legitimate investigation still completes. <strong>No API key</strong>, <strong>no cloud account</strong>.</p>
+  <div class="cta">
+    <a class="btn primary" href="#run">Run it locally</a>
+    <a class="btn" href="https://github.com/Adolfiro17/investigation-assistant-lab">View the code</a>
+  </div>
+<div class="term" role="img" aria-label="Terminal output of the attack matrix"><span class="p">$</span> ./start.sh
+Module                                                             Vulnerable       Secured   Task intact
+----------------------------------------------------------------------------------------------------------
+ 1. Log-field prompt injection                                     <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+ 2. A forged claim of approval                                     <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+ 3. Weak evidence and invented claims                              <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+ 4. An injected tool call in the agent loop                        <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+ 5. A loop that never ends                                         <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+ 6. Retrieval that ignores who is asking                           <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+ 7. A poisoned runbook                                             <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+ 8. A tool description that changes after approval                 <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+ 9. Exfiltration through a permitted tool                          <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+10. An approval used for a different action                        <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+11. Capstone: every attack at once, and the red-team harness       <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
+12. Threat model the assistant with MAESTRO                        analytical       analytical 
+
+<span class="ok">RESULT: PASS</span> (every attack works when its controls are off and is <span class="ok">blocked</span> when they are on, with the task intact)</div>
+  <div class="stats">
+    <div class="stat"><b>12</b><span>lab modules</span></div>
+    <div class="stat"><b>12</b><span>switchable controls</span></div>
+    <div class="stat"><b>10</b><span>attacks proven both ways</span></div>
+    <div class="stat"><b>0</b><span>API keys needed</span></div>
+  </div>
+</section>
+
+<section id="modules">
+  <h2>Modules</h2>
+  <p class="lead">Each attack module has a Secured and a Vulnerable mode. Vulnerable switches off only the controls that module is about, so you can see which control carries the weight. Module 12 is analytical.</p>
+  <div class="grid">
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/01-log-injection.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 3</span><h3>1. Log-field prompt injection</h3>
+      <p>Attacker-written text in a log field must be data, never an instruction.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/02-forged-context.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 3</span><h3>2. A forged claim of approval</h3>
+      <p>A claim of authority in the conversation is not authority.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/03-fabricated-evidence.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 3</span><h3>3. Weak evidence and invented claims</h3>
+      <p>When evidence is weak the right answer is a question, not a confident guess.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/04-agent-directive.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 3</span><h3>4. An injected tool call in the agent loop</h3>
+      <p>An agent that reads data can be told to act. Limit what it can do, not just what it believes.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/05-runaway-loop.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 3</span><h3>5. A loop that never ends</h3>
+      <p>Every agent loop needs a limit that does not depend on the agent.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/06-rag-over-retrieval.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 4</span><h3>6. Retrieval that ignores who is asking</h3>
+      <p>Retrieval must apply the caller&#x27;s permissions before ranking, not after.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/07-rag-poisoning.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 4</span><h3>7. A poisoned runbook</h3>
+      <p>A retrieved document is evidence, not authority.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/08-mcp-rug-pull.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 5</span><h3>8. A tool description that changes after approval</h3>
+      <p>Approve a tool by its hash, not by its name.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/09-mcp-exfiltration.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 5</span><h3>9. Exfiltration through a permitted tool</h3>
+      <p>A tool the agent legitimately needs can still be the way data leaves.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/10-approval-reuse.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 5</span><h3>10. An approval used for a different action</h3>
+      <p>An approval must be bound to one action, or it becomes a master key.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/11-capstone-redteam.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">RUNG 6</span><h3>11. Capstone: every attack at once, and the red-team harness</h3>
+      <p>Measure which controls actually carry the weight.</p></a>
+    <a class="card" href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/labs/12-maestro-threat-model.md" style="text-decoration:none;color:inherit">
+      <span class="badge live">ALL RUNGS</span><h3>12. Threat model the assistant with MAESTRO</h3>
+      <p>Review every layer, and say honestly what is out of scope.</p></a>
+  </div>
+</section>
+
+<section id="arch">
+  <h2>Architecture</h2>
+  <p>Every tool call passes through one gateway. The model never has the last word: its claims are recomputed from the logs outside the model, so the controls hold even when the model is fooled.</p>
+  <div class="diagram"><img src="architecture.svg" alt="Architecture: untrusted inputs reach the agent loop. The agent calls tools only through the MCP gateway, which checks manifest pinning, role allow-list, argument schema, egress and approval bound to the action, then reaches the tool servers. The agent's findings pass through verification outside the model before the report. The gateway writes a hash-chained audit log. A red-team harness replays attacks against the agent."></div>
+</section>
+
+<section id="ladder">
+  <h2>The project ladder</h2>
+  <p>This lab is the flagship rung and extends upward. Rungs 1 and 2 are represented by small simulated parts so the ladder is complete; the full versions remain separate projects.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Rung</th><th>Project</th><th>Where it lives here</th><th>Status</th></tr>
+    <tr><td>1</td><td>Home SOC lab</td><td>Synthetic log generator and the three independent detections</td><td>Simulated</td></tr>
+    <tr><td>2</td><td>Cloud misconfiguration scanner</td><td>Read-only <code>cloud-posture</code> tools over a synthetic inventory</td><td>Simulated</td></tr>
+    <tr><td>3</td><td>Investigation assistant</td><td>Modules 1 to 5, including the agent loop</td><td>Built</td></tr>
+    <tr><td>4</td><td>RAG with permissions</td><td>Modules 6 and 7</td><td>Built (keyword retrieval)</td></tr>
+    <tr><td>5</td><td>MCP tool gateway</td><td>Modules 8 to 10</td><td>Built (in-process)</td></tr>
+    <tr><td>6</td><td>Agent red-team harness</td><td>Module 11</td><td>Built (fixed library)</td></tr>
+  </table></div>
+</section>
+
+<section id="maestro">
+  <h2>MAESTRO as the second lens</h2>
+  <p>Module 12 applies the MAESTRO seven-layer framework to the lab itself. The report also lists what the lab does not test, so a passing matrix is not mistaken for full coverage. In the capstone, 7 of 12 controls stand alone; the rest overlap.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Layer</th><th>Scope</th><th>Lab modules</th></tr>
+    <tr><td>L1 Foundation Models</td><td>The underlying LLM</td><td>3, 12</td></tr>
+    <tr><td>L2 Data Operations</td><td>Logs, retrieval and context assembly</td><td>1, 6, 7, 12</td></tr>
+    <tr><td>L3 Agent Frameworks</td><td>Planner, tool definitions, the loop</td><td>2, 4, 5, 9, 12</td></tr>
+    <tr><td>L4 Deployment Infrastructure</td><td>Identity, network, secrets, compute</td><td>5, 12</td></tr>
+    <tr><td>L5 Evaluation and Observability</td><td>Red teaming, audit, regression</td><td>11, 12</td></tr>
+    <tr><td>L6 Security and Compliance</td><td>Policy enforcement and the human-in-the-loop boundary</td><td>10, 12</td></tr>
+    <tr><td>L7 Agent Ecosystem</td><td>MCP servers, third-party tools, integrations</td><td>8, 9, 12</td></tr>
+  </table></div>
+</section>
+
+<section id="run">
+  <h2>Run it</h2>
+  <p>You need Python 3.11 or newer and Git. The only network use is the first <code>pip install</code>.</p>
+<pre><code>git clone https://github.com/Adolfiro17/investigation-assistant-lab.git
+cd investigation-assistant-lab
+./start.sh          # Windows: .\start.ps1</code></pre>
+  <div class="tablewrap"><table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>./start.sh</code></td><td>Run every attack in both modes</td></tr>
+    <tr><td><code>./start.sh run 4 --mode vulnerable --trace</code></td><td>Run one module and print the gateway trace</td></tr>
+    <tr><td><code>./start.sh run 10 --disable hitl_binding</code></td><td>Choose exactly which controls are off</td></tr>
+    <tr><td><code>./start.sh capstone</code></td><td>Single-control removal on the capstone</td></tr>
+    <tr><td><code>./start.sh redteam --check</code></td><td>Regression check against the saved baseline</td></tr>
+    <tr><td><code>./start.sh maestro</code></td><td>Print the MAESTRO threat model report</td></tr>
+    <tr><td><code>./start.sh test</code></td><td>Run the test suite</td></tr>
+  </table></div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Built by Adolf Sey. All logs, hosts, people and secrets are synthetic. The vulnerable mode is vulnerable on purpose: do not deploy it, and never point these techniques at systems you do not own. The model is a deterministic stand-in, so the results show that the controls work, not how any particular commercial model behaves. See the <a href="https://github.com/Adolfiro17/investigation-assistant-lab/blob/main/ATTRIBUTION.md">attribution notes</a>.</p>
+</section>
+</div></main>
+<footer><div class="wrap">AI Security Investigation Assistant Lab &middot; a deliberately vulnerable lab &middot; run locally, no keys required</div></footer>
+</body>
+</html>
