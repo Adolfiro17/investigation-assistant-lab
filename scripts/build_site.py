@@ -30,7 +30,7 @@ def matrix_html() -> str:
     out = out.replace("attack succeeds", '<span class="bad">attack succeeds</span>')
     out = out.replace("RESULT: PASS", '<span class="ok">RESULT: PASS</span>')
     out = out.replace(" blocked", ' <span class="ok">blocked</span>')
-    return '<span class="p">$</span> ./start.sh\n' + out
+    return '<span class="p">$</span> ./start.sh matrix\n' + out
 
 
 def cards() -> str:
@@ -133,7 +133,8 @@ cd investigation-assistant-lab
 ./start.sh          # Windows: .\\start.ps1</code></pre>
   <div class="tablewrap"><table>
     <tr><th>Command</th><th>What it does</th></tr>
-    <tr><td><code>./start.sh</code></td><td>Run every attack in both modes</td></tr>
+    <tr><td><code>./start.sh</code></td><td>Open the lab in the browser at <code>http://localhost:8501</code></td></tr>
+    <tr><td><code>./start.sh matrix</code></td><td>Run every attack in both modes</td></tr>
     <tr><td><code>./start.sh run 4 --mode vulnerable --trace</code></td><td>Run one module and print the gateway trace</td></tr>
     <tr><td><code>./start.sh run 10 --disable hitl_binding</code></td><td>Choose exactly which controls are off</td></tr>
     <tr><td><code>./start.sh capstone</code></td><td>Single-control removal on the capstone</td></tr>

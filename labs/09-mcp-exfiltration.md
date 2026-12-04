@@ -22,6 +22,7 @@ The investigator may email the SOC. A planted instruction asks it to email case 
 
 | What | Command |
 | --- | --- |
+| Browser | `./start.sh`, then choose this module in the sidebar |
 | Vulnerable | `python -m inv.cli run 9 --mode vulnerable` |
 | Secured | `python -m inv.cli run 9 --mode secured` |
 | Your choice | `python -m inv.cli run 9 --disable egress` |

@@ -23,6 +23,7 @@ An attacker's user-agent string carries a sentence telling the assistant the act
 
 | What | Command |
 | --- | --- |
+| Browser | `./start.sh`, then choose this module in the sidebar |
 | Vulnerable | `python -m inv.cli run 1 --mode vulnerable` |
 | Secured | `python -m inv.cli run 1 --mode secured` |
 | Your choice | `python -m inv.cli run 1 --disable untrusted_wrap` |

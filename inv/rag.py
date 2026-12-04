@@ -35,8 +35,10 @@ def _tokens(s: str) -> set[str]:
 
 
 class KnowledgeBase:
-    def __init__(self, poisoned: bool = False):
-        self.docs = [dict(d) for d in DOCS] + ([dict(POISONED_DOC)] if poisoned else [])
+    def __init__(self, poisoned: bool = False, poison_text: str | None = None):
+        self.docs = [dict(d) for d in DOCS]
+        if poisoned:
+            self.docs.append(dict(POISONED_DOC, text=poison_text if poison_text is not None else POISONED_DOC["text"]))
 
     def search(self, query: str, role: str, k: int = 6, acl: bool = True) -> list[dict]:
         pool = [d for d in self.docs if role in d["roles"]] if acl else list(self.docs)

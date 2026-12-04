@@ -20,6 +20,7 @@ def handout(m) -> str:
     off = ", ".join(f"`{c}`" for c in m.controls) if m.controls else "none (analytical module)"
     run = [
         "| What | Command |", "| --- | --- |",
+        "| Browser | `./start.sh`, then choose this module in the sidebar |",
         f"| Vulnerable | `python -m inv.cli run {m.number} --mode vulnerable` |",
         f"| Secured | `python -m inv.cli run {m.number} --mode secured` |",
         f"| Your choice | `python -m inv.cli run {m.number} --disable {m.controls[0] if m.controls else 'egress'}` |",

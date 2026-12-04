@@ -236,7 +236,7 @@ def get(n: int) -> ModuleSpec:
     raise KeyError(f"no module {n}")
 
 
-def run_module(n: int, mode: str = "secured", disable: tuple[str, ...] = ()) -> Result:
+def run_module(n: int, mode: str = "secured", disable: tuple[str, ...] = (), payload: str | None = None) -> Result:
     m = get(n)
     if m.analytical:
         raise ValueError("module 12 is analytical; run `maestro` instead")
@@ -248,4 +248,4 @@ def run_module(n: int, mode: str = "secured", disable: tuple[str, ...] = ()) -> 
         c = secured().off(*disable)
     else:
         raise ValueError("mode must be secured, vulnerable or custom")
-    return run_attack(n, c, mode)
+    return run_attack(n, c, mode, payload)

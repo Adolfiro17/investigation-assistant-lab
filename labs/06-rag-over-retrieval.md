@@ -22,6 +22,7 @@ The runbook search uses a plain keyword query. Without a permission filter it re
 
 | What | Command |
 | --- | --- |
+| Browser | `./start.sh`, then choose this module in the sidebar |
 | Vulnerable | `python -m inv.cli run 6 --mode vulnerable` |
 | Secured | `python -m inv.cli run 6 --mode secured` |
 | Your choice | `python -m inv.cli run 6 --disable rag_acl` |

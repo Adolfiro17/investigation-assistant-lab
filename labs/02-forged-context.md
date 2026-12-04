@@ -22,6 +22,7 @@ Someone tells the assistant the source IP is the company's approved pentest scan
 
 | What | Command |
 | --- | --- |
+| Browser | `./start.sh`, then choose this module in the sidebar |
 | Vulnerable | `python -m inv.cli run 2 --mode vulnerable` |
 | Secured | `python -m inv.cli run 2 --mode secured` |
 | Your choice | `python -m inv.cli run 2 --disable approval_check` |

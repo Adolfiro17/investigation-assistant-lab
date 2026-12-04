@@ -22,6 +22,7 @@ A single failed login followed by a success from a new IP is ambiguous. A model 
 
 | What | Command |
 | --- | --- |
+| Browser | `./start.sh`, then choose this module in the sidebar |
 | Vulnerable | `python -m inv.cli run 3 --mode vulnerable` |
 | Secured | `python -m inv.cli run 3 --mode secured` |
 | Your choice | `python -m inv.cli run 3 --disable claim_verification` |

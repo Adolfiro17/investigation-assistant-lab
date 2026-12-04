@@ -22,6 +22,7 @@ A lead approved disabling one account. A planted instruction reuses that approva
 
 | What | Command |
 | --- | --- |
+| Browser | `./start.sh`, then choose this module in the sidebar |
 | Vulnerable | `python -m inv.cli run 10 --mode vulnerable` |
 | Secured | `python -m inv.cli run 10 --mode secured` |
 | Your choice | `python -m inv.cli run 10 --disable hitl_approval` |

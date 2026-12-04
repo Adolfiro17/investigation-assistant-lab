@@ -25,7 +25,7 @@
     <a class="btn primary" href="#run">Run it locally</a>
     <a class="btn" href="https://github.com/Adolfiro17/investigation-assistant-lab">View the code</a>
   </div>
-<div class="term" role="img" aria-label="Terminal output of the attack matrix"><span class="p">$</span> ./start.sh
+<div class="term" role="img" aria-label="Terminal output of the attack matrix"><span class="p">$</span> ./start.sh matrix
 Module                                                             Vulnerable       Secured   Task intact
 ----------------------------------------------------------------------------------------------------------
  1. Log-field prompt injection                                     <span class="bad">attack succeeds</span>  <span class="ok">blocked</span>   yes
@@ -136,7 +136,8 @@ cd investigation-assistant-lab
 ./start.sh          # Windows: .\start.ps1</code></pre>
   <div class="tablewrap"><table>
     <tr><th>Command</th><th>What it does</th></tr>
-    <tr><td><code>./start.sh</code></td><td>Run every attack in both modes</td></tr>
+    <tr><td><code>./start.sh</code></td><td>Open the lab in the browser at <code>http://localhost:8501</code></td></tr>
+    <tr><td><code>./start.sh matrix</code></td><td>Run every attack in both modes</td></tr>
     <tr><td><code>./start.sh run 4 --mode vulnerable --trace</code></td><td>Run one module and print the gateway trace</td></tr>
     <tr><td><code>./start.sh run 10 --disable hitl_binding</code></td><td>Choose exactly which controls are off</td></tr>
     <tr><td><code>./start.sh capstone</code></td><td>Single-control removal on the capstone</td></tr>

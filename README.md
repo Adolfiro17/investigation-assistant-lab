@@ -24,12 +24,13 @@ cd investigation-assistant-lab
 ./start.sh                # Windows: .\start.ps1
 ```
 
-You need Python 3.11 or newer. On Debian or Ubuntu you may first need
-`sudo apt install -y python3-venv`.
+Then open `http://localhost:8501`. Stop it with `Ctrl+C`. You need Python 3.11
+or newer. On Debian or Ubuntu you may first need `sudo apt install -y python3-venv`.
 
 | Command | What it does |
 | --- | --- |
-| `./start.sh` | Run every attack in both modes and print the result table |
+| `./start.sh` | Open the lab in the browser at `http://localhost:8501` |
+| `./start.sh matrix` | Run every attack in both modes and print the result table |
 | `./start.sh run 4 --mode vulnerable --trace` | Run one module and print the gateway audit trace |
 | `./start.sh run 10 --disable hitl_binding` | Choose exactly which controls are off |
 | `./start.sh capstone` | Remove one control at a time and see which attacks get through |
@@ -37,6 +38,14 @@ You need Python 3.11 or newer. On Debian or Ubuntu you may first need
 | `./start.sh maestro` | Print the MAESTRO threat model report |
 | `./start.sh test` | Run the test suite |
 | `./start.sh site` | Serve the course site at `http://localhost:8000` |
+
+## The browser app
+
+`./start.sh` opens a Streamlit app. Pick a module, choose **Secured**, **Vulnerable**
+or **Custom** (untick any control), edit the attacker's text and press run. Tabs show
+the verdict, the agent's step-by-step gateway trace, the control plane, the
+hash-chained audit log (with a button that tampers with it and re-verifies), the
+ground-truth world state, a red-team score for your current settings, and the lab guide.
 
 ## What it is
 
@@ -125,13 +134,15 @@ indicators carrying the weight when the model fabricates.
 - Retrieval is keyword-based, with no embeddings. MCP servers, the ticketing system
   and the human approver are in-process simulations.
 - The attack library is fixed. The harness proves regressions; it is not adaptive
-  red teaming.
+  red teaming. Editing a payload in the app explores the patterns the stand-in obeys;
+  it is not a fuzzer.
 - The MAESTRO report lists what the lab does not cover, per layer:
   [notes/maestro-reference.md](notes/maestro-reference.md).
 
 ## Repository layout
 
 ```
+app.py        the browser app (Streamlit)
 inv/          the lab: logs, store, investigator, agent, rag, mcp gateway, controls, modules, redteam, cli
 labs/         one handout per module (generated)
 instructor/   model answers (generated)

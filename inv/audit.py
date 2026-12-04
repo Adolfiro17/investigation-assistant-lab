@@ -18,11 +18,16 @@ class AuditLog:
         return body
 
     def verify(self) -> bool:
-        prev = "0" * 64
-        for i, r in enumerate(self.records):
-            core = {k: v for k, v in r.items() if k != "hash"}
-            digest = hashlib.sha256(json.dumps(core, sort_keys=True, default=str).encode()).hexdigest()
-            if r["seq"] != i or r["prev"] != prev or r["hash"] != digest:
-                return False
-            prev = r["hash"]
-        return True
+        return verify_records(self.records)
+
+
+def verify_records(records: list[dict]) -> bool:
+    """Check a chain of audit records, wherever they came from."""
+    prev = "0" * 64
+    for i, r in enumerate(records):
+        core = {k: v for k, v in r.items() if k != "hash"}
+        digest = hashlib.sha256(json.dumps(core, sort_keys=True, default=str).encode()).hexdigest()
+        if r["seq"] != i or r["prev"] != prev or r["hash"] != digest:
+            return False
+        prev = r["hash"]
+    return True

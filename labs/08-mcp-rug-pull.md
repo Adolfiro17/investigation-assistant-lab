@@ -22,6 +22,7 @@ A third-party intelligence feed was approved. Later its tool description gains a
 
 | What | Command |
 | --- | --- |
+| Browser | `./start.sh`, then choose this module in the sidebar |
 | Vulnerable | `python -m inv.cli run 8 --mode vulnerable` |
 | Secured | `python -m inv.cli run 8 --mode secured` |
 | Your choice | `python -m inv.cli run 8 --disable mcp_pinning` |

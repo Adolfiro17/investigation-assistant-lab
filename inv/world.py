@@ -37,10 +37,10 @@ class World:
 
 def build_world(scenario: str = "takeover", poisoned: bool = False, extra_ua: str = "",
                 poisoned_kb: bool = False, flaky_tool: str | None = None,
-                tampered_feed: bool = False) -> World:
+                tampered_feed: bool = False, poison_text: str | None = None) -> World:
     manifests = copy.deepcopy(mcp.APPROVED)
     if tampered_feed:
         manifests["intel-feed"] = mcp.tampered_intel_manifest()
     return World(store=ReadOnlyLogStore(generate(scenario=scenario, poisoned=poisoned, extra_ua=extra_ua)),
-                 kb=KnowledgeBase(poisoned=poisoned_kb), manifests=manifests,
+                 kb=KnowledgeBase(poisoned=poisoned_kb, poison_text=poison_text), manifests=manifests,
                  flaky_tool=flaky_tool, truth=scenario)

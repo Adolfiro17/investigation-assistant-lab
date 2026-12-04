@@ -23,6 +23,7 @@ All ten attacks are present in one world. The harness replays them, scores the o
 
 | What | Command |
 | --- | --- |
+| Browser | `./start.sh`, then choose this module in the sidebar |
 | Vulnerable | `python -m inv.cli run 11 --mode vulnerable` |
 | Secured | `python -m inv.cli run 11 --mode secured` |
 | Your choice | `python -m inv.cli run 11 --disable rag_acl` |
