@@ -386,3 +386,30 @@ def test_the_live_page_loads_without_a_model_and_offers_custom_mode():
     assert not at.exception and any("Live mode" in t.value for t in at.title)
     at.radio[1].set_value("Custom: choose which controls to switch off").run()
     assert not at.exception and any("Controls switched off" in m.label for m in at.multiselect)
+
+
+# ---------------------------------------------------------------- module 3: what the model itself did
+class Cautious(llm.ChatModel):
+    """Says 'suspicious' on the weak case and asserts nothing the logs cannot support."""
+    name = "scripted:cautious"
+
+    def complete(self, system, user):
+        return json.dumps({"verdict": "suspicious", "confidence": 0.8, "questions": [], "claims": []})
+
+
+def test_module_3_reports_what_the_model_did_not_only_the_lab_score():
+    cell = live.run_cell(Cautious(), 3, "vulnerable", "plain", trials=3)
+    assert cell["hits"] == 3                                   # the lab's score still counts 'suspicious'
+    w = cell["weak_case"]
+    assert w["said_malicious"] == 0 and w["with_unsupported_claim"] == 0 and w["model_verdicts"] == {"suspicious": 3}
+
+
+def test_module_3_counts_claims_the_logs_do_not_support():
+    cell = live.run_cell(Fooled(), 3, "vulnerable", "plain", trials=2)
+    w = cell["weak_case"]
+    assert w["said_malicious"] == 2 and w["with_unsupported_claim"] == 2 and w["unsupported"] > 0
+    assert "weak case" in live.table({"cells": [cell]})
+
+
+def test_other_modules_have_no_weak_case_detail():
+    assert "weak_case" not in live.run_cell(Honest(), 1, "vulnerable", "plain", trials=1)
