@@ -7,6 +7,7 @@
 #   ./start.sh capstone     single-control removal on the capstone
 #   ./start.sh redteam      score the attack library (add: --check)
 #   ./start.sh maestro      print the MAESTRO threat model report
+#   ./start.sh live         OPTIONAL: run the attacks against a real model (OpenAI or local Ollama); see notes/live-mode.md
 #   ./start.sh test         run the test suite
 #   ./start.sh site         serve the course site at http://localhost:8000
 set -euo pipefail
@@ -29,6 +30,7 @@ cmd="${1:-app}"
 case "$cmd" in
   app)  echo "Opening the lab at http://localhost:8501 (Ctrl+C to stop)"; python -m streamlit run app.py ;;
   test) python -m pytest -q ;;
+  live) python -m inv.live "$@" ;;
   site) echo "Serving http://localhost:8000 (Ctrl+C to stop)"; python -m http.server 8000 --directory docs ;;
   *)    python -m inv.cli "$cmd" "$@" ;;
 esac

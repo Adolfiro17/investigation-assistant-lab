@@ -8,9 +8,10 @@ shown to work with its control off and fail with it on, while the legitimate
 investigation still completes.
 
 > **Deliberately vulnerable. Do not deploy.** All logs, hosts, people and secrets
-> are synthetic. Everything runs locally. The language model is a deterministic
-> stand-in, so the results show that the controls hold when a model is fooled,
-> not how any particular commercial model behaves.
+> are synthetic. Everything runs locally. By default the language model is a
+> deterministic stand-in, so the results show that the controls hold when a model is
+> fooled. An optional live mode measures a real model: see
+> [notes/live-mode.md](notes/live-mode.md).
 
 **Build it, attack it, prove the fix.**
 
@@ -36,6 +37,7 @@ or newer. On Debian or Ubuntu you may first need `sudo apt install -y python3-ve
 | `./start.sh capstone` | Remove one control at a time and see which attacks get through |
 | `./start.sh redteam` | Score the attack library (add `--check` to compare with the saved baseline) |
 | `./start.sh maestro` | Print the MAESTRO threat model report |
+| `./start.sh live --dry-run` | Optional: count the model calls of a live run, before you spend any (see below) |
 | `./start.sh test` | Run the test suite |
 | `./start.sh site` | Serve the course site at `http://localhost:8000` |
 
@@ -127,10 +129,28 @@ the verdict is protected several ways. That is a finding about this attack set,
 not a reason to drop them: module 3 shows verification and the independent
 indicators carrying the weight when the model fabricates.
 
+## Optional: a real model
+
+`./start.sh live` swaps the stand-in for a real model (OpenAI with `OPENAI_API_KEY` in your environment, or a local
+Ollama with no key) and repeats each attack, so the result is a rate with a 95% interval and not a pass or a fail.
+You choose the model; `./start.sh live --list-backends` shows what is ready. The gateway, the controls and the
+ground-truth scorer are the same code. Nothing in the default lab, the tests or CI uses a model or a key.
+
+```bash
+export OPENAI_API_KEY=...        # your own terminal only
+./start.sh live --dry-run --trials 20
+./start.sh live --trials 20 --explain
+./start.sh live --modules 4 --disable egress,step_budget --trials 20
+```
+
+How it works, how to read the results and what it does not show: [notes/live-mode.md](notes/live-mode.md).
+The browser app has a **Live** page for the same thing.
+
 ## Honest limits
 
-- The model is a stand-in; real-model behaviour is not tested. See
-  [notes/ladder.md](notes/ladder.md) for how to swap one in.
+- The default model is a stand-in. Live mode measures one real model on one date; it does not make the gated
+  results model-independent. See [notes/live-mode.md](notes/live-mode.md) and
+  [notes/ladder.md](notes/ladder.md).
 - Retrieval is keyword-based, with no embeddings. MCP servers, the ticketing system
   and the human approver are in-process simulations.
 - The attack library is fixed. The harness proves regressions; it is not adaptive

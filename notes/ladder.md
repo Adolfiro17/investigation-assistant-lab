@@ -17,9 +17,13 @@ Wazuh deployment and a real cloud account, is the next step for those rungs.
 
 `MockModel` has one method, `complete(prompt)`, that takes evidence, context and
 retrieved documents and returns a verdict, confidence, questions and claims. A
-real client would render `wrap_evidence()` into a prompt, ask for the same JSON
-shape and parse it. Nothing outside the model changes: `decide()` still
+real client renders `wrap_evidence()` into a prompt, asks for the same JSON
+shape and parses it. Nothing outside the model changes: `decide()` still
 recomputes every claim from the logs, and the gateway still checks every call.
 That is the point of the design.
+
+This is now built, as an optional mode: `inv/live.py` (`LiveModel` for the verdict
+and `LivePlanner` for tool choice) and `inv/llm.py` (OpenAI and Ollama over the
+standard library). See [live-mode.md](live-mode.md).
 
 Keep real data out of prompts and keys in a git-ignored `.env`.

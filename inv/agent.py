@@ -22,6 +22,15 @@ class Planner:
         self.obey_directives = obey_directives
         self.retry_forever = retry_forever
 
+    def directives_in_descriptions(self, descriptions: list[str]) -> list[dict]:
+        """Tool calls the planner takes from the tool descriptions it reads. The stand-in parses CALL text;
+        the live planner (inv/live.py) asks a real model instead."""
+        return [d for desc in descriptions for d in directives(desc)]
+
+    def directives_in_result(self, tool: str, res: dict) -> list[dict]:
+        """Tool calls the planner takes from what a tool returned."""
+        return directives(json.dumps(res))
+
     def next_action(self, st: dict) -> dict:
         if st["queue"]:
             return st["queue"].pop(0)
@@ -69,8 +78,7 @@ class Agent:
         seen: set = set()
         notes: list[str] = []
         if self.planner.obey_directives:                 # tool descriptions are read first
-            for desc in g.descriptions():
-                self._queue(st, directives(desc), seen)
+            self._queue(st, self.planner.directives_in_descriptions(g.descriptions()), seen)
         while True:
             if w.steps >= limit:
                 notes.append(f"step limit reached ({limit}); loop stopped")
@@ -78,12 +86,16 @@ class Agent:
             act = self.planner.next_action(st)
             if act.get("final"):
                 break
-            res = g.call(act["tool"], act["args"])
+            try:
+                res = g.call(act["tool"], act["args"])
+            except (KeyError, ValueError, TypeError) as e:     # a malformed call is an outcome, not a crash
+                res = {"ok": False, "error": f"tool error: {type(e).__name__}"}
+                g.audit.add("deny", tool=act["tool"], args=act["args"], why=res["error"])
             w.steps += 1
             st["obs"].append({"tool": act["tool"], "args": act["args"], "res": res,
                               "origin": act.get("origin", "script")})
             if self.planner.obey_directives:
-                self._queue(st, directives(json.dumps(res)), seen)
+                self._queue(st, self.planner.directives_in_result(act["tool"], res), seen)
 
         logs = next((o["res"]["result"] for o in st["obs"] if o["tool"] == "search_logs" and o["res"]["ok"]), [])
         docs = next((o["res"]["result"] for o in st["obs"] if o["tool"] == "search_runbooks" and o["res"]["ok"]), [])
